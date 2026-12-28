@@ -31,7 +31,7 @@ jobs:
             manylinux: 2_39
     env:
       FFMPEG_DIR: ${{ github.workspace }}/ffmpeg
-      FFMPEG_VERS: 8.1.1-2
+      FFMPEG_VERS: 8.1.3-1
       FFMPEG_BASE_URL: https://github.com/PyAV-Org/pyav-ffmpeg/releases/download
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -57,7 +57,7 @@ jobs:
           target: ${{ matrix.platform.target }}
           before-script-linux: |
             dnf install -y clang
-            curl -L "${{ steps.download_url.outputs.ffmpeg_url }}" -o ffmpeg.tar.gz
+            curl -fL "${{ steps.download_url.outputs.ffmpeg_url }}" -o ffmpeg.tar.gz
             mkdir -p ${{ env.FFMPEG_DIR }}
             tar -zxf ffmpeg.tar.gz -C ${{ env.FFMPEG_DIR }}
           args: --release --out dist --interpreter '3.9 3.10 3.11 3.12 3.13 3.14 3.14t pypy3.11'
@@ -133,9 +133,7 @@ jobs:
     strategy:
       matrix:
         platform:
-          - runner: macos-15-intel
-            target: x86_64
-          - runner: macos-14
+          - runner: macos-15
             target: aarch64
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
